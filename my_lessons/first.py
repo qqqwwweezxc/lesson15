@@ -194,3 +194,76 @@
 # print(is_valid_password(psw))
 
 
+# # объявление функции
+# def number_to_words(num):
+#     units = {
+#         1: 'один', 2: 'два', 3: 'три', 4: 'четыре', 5: 'пять',
+#         6: 'шесть', 7: 'семь', 8: 'восемь', 9: 'девять'
+#     }
+    
+#     teens = {
+#         10: 'десять', 11: 'одиннадцать', 12: 'двенадцать',
+#         13: 'тринадцать', 14: 'четырнадцать', 15: 'пятнадцать',
+#         16: 'шестнадцать', 17: 'семнадцать', 18: 'восемнадцать',
+#         19: 'девятнадцать'
+#     }
+    
+#     tens = {
+#         2: 'двадцать', 3: 'тридцать', 4: 'сорок',
+#         5: 'пятьдесят', 6: 'шестьдесят',
+#         7: 'семьдесят', 8: 'восемьдесят', 9: 'девяносто'
+#     }
+    
+#     if num < 10:
+#         return units[num]
+#     elif 10 <= num < 20:
+#         return teens[num]
+#     else:
+#         ten = num // 10
+#         unit = num % 10
+#         if unit == 0:
+#             return tens[ten]
+#         else:
+#             return tens[ten] + ' ' + units[unit]
+
+# # считываем данные
+# n = int(input())
+
+# # вызываем функцию
+# print(number_to_words(n))
+
+# def get_month(language, number):
+#     english_mounthes = {
+#         1: 'january', 2: 'february', 3: 'march', 4: 'april',
+#         5: 'may', 6: 'june', 7: 'july', 8: 'august', 9: 'september',
+#         10: 'october', 11: 'november', 12: 'december'
+
+#     }
+#     russian_mounthes = {
+#         1: 'январь', 2: 'февраль', 3: 'март', 4: 'апрель', 5: 'май',
+#         6: 'июнь', 7: 'июль', 8: 'август', 9: 'сентябрь', 
+#         10: 'октябрь', 11: 'ноябрь', 12: 'декабрь'
+#     }
+
+#     if language == 'ru':
+#         return russian_mounthes[number]
+#     elif language == 'en':
+#         return english_mounthes[number]
+
+# language = input()
+# number = int(input())
+
+# print(get_month(language, number))
+
+# # объявление функции
+# def is_pangram(text):
+#     alpha = 'abcdefghijklmnopqrstuvwxyz'
+#     for i in alpha:
+#         if i not in text.lower():
+#             return False
+#     return True
+# # считываем данные
+# text = input()
+
+# # вызываем функцию
+# print(is_pangram(text))
