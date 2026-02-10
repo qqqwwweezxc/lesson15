@@ -11,19 +11,24 @@
 # інформації.
 
 
-# import codecs 
-# import re
+import codecs 
+import re
+import os
 
+def delete_html_tags(html_file, result_file='cleaned.txt'):
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    html_path = os.path.join(base_dir, html_file)
 
-# def delete_html_tags(html_file, result_file='cleaned.txt'): 
-#       with codecs.open(html_file, 'r', 'utf-8') as file: 
-#             result = []
-#             for line in file:
-#                 text_list = re.findall(r">(.+?)</", line)
-#                 if text_list:
-#                     result.extend(text_list)
-#             if result:
-#                 with open(result_file, 'w', encoding='utf-8') as new_file:
-#                     new_file.write('\n'.join(result))
+    with codecs.open(html_path, 'r', 'utf-8') as file:
+        result = []
+        for line in file:
+            text_list = re.findall(r">(.+?)</", line)
+            if text_list:
+                result.extend(text_list)
 
-# delete_html_tags('draft.html')
+    if result:
+        result_path = os.path.join(base_dir, result_file)
+        with open(result_path, 'w', encoding='utf-8') as new_file:
+            new_file.write('\n'.join(result))
+
+delete_html_tags('draft.html', 'cleaned.txt')
