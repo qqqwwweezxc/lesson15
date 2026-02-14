@@ -1,6 +1,10 @@
+import sys
+from pathlib import Path
+
+# Добавляем родительскую директорию в path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 from my_module import Group, Student, GroupFullException
-
-
 
 
 def main():
@@ -35,6 +39,7 @@ def main():
         print(error)
     except Exception as error:
         print(error)
+
 
 if __name__ == "__main__":
     main()
